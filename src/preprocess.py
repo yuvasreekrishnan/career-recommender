@@ -16,19 +16,39 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.preprocessing import StandardScaler, LabelEncoder
 from scipy import sparse
 
-# Optional: small alias map you had earlier (extend if needed)
+# Skill normalization map for Indian dataset (handles typos, aliases, variations)
 SKILL_NORMALIZATIONS = {
+    # Python variations
     'pyton': 'python', 'pythn': 'python', 'python3': 'python', 'python programming': 'python',
+    # Java variations
     'java programming': 'java', 'java development': 'java',
+    # JavaScript variations
     'js': 'javascript', 'javascript programming': 'javascript', 'javascrip': 'javascript',
-    'mysql': 'sql', 'postgresql': 'sql', 'database': 'sql', 'databases': 'sql',
+    # Database variations
+    'mysql': 'sql', 'postgresql': 'sql', 'database': 'sql', 'databases': 'sql', 'databse': 'sql',
+    # Machine Learning variations
     'ml': 'machine learning', 'machine-learning': 'machine learning', 'ml algorithms': 'machine learning',
-    'docker containers': 'docker', 'dockerization': 'docker',
+    'machine lerning': 'machine learning',
+    # Docker variations
+    'docker containers': 'docker', 'dockerization': 'docker', 'dockr': 'docker',
+    # AWS variations
     'amazon web services': 'aws', 'amazon aws': 'aws',
-    'react.js': 'react', 'reactjs': 'react', 'react framework': 'react',
+    # React variations
+    'react.js': 'react', 'reactjs': 'react', 'react framework': 'react', 'reac': 'react',
+    # Agile variations
     'agile methodology': 'agile', 'agile development': 'agile',
+    # API variations
     'rest api': 'restapi', 'rest-api': 'restapi',
-    'ci/cd': 'cicd', 'ci cd': 'cicd'
+    # CI/CD variations
+    'ci/cd': 'cicd', 'ci cd': 'cicd',
+    # Management variations
+    'managment': 'management',
+    # Kubernetes variations
+    'kubernete': 'kubernetes',
+    # Spring Boot (common in Indian market)
+    'spring boot': 'springboot', 'springboot': 'springboot',
+    # Indian-specific terms
+    'tally': 'tally', 'sap': 'sap'
 }
 
 def normalize_text(s: str) -> str:
@@ -58,7 +78,7 @@ def create_text_profile(skills: str, interests: str = "") -> str:
     interests_norm = normalize_text(interests)
     return (skills_norm + " " + interests_norm).strip()
 
-def preprocess_dataset(csv_path="data/career_dataset.csv", save_clean=False):
+def preprocess_dataset(csv_path="data/indian_synthetic_dataset.csv", save_clean=False):
     """
     Load CSV, basic cleaning, and create a combined text_profile column.
     Returns cleaned DataFrame.
@@ -87,7 +107,7 @@ def preprocess_dataset(csv_path="data/career_dataset.csv", save_clean=False):
         df['is_fresher'] = (df['years_experience'] <= 1).astype(int)
 
     if save_clean:
-        out = "data/career_dataset_cleaned.csv"
+        out = "data/indian_synthetic_dataset_cleaned.csv"
         df.to_csv(out, index=False)
         print("Saved cleaned dataset to", out)
     return df
@@ -149,9 +169,10 @@ def create_features(df, tfidf_vectorizer=None, scaler=None):
 if __name__ == "__main__":
     # quick local test when run directly
     import os
-    csv = "data/career_dataset.csv"
+    csv = "data/indian_synthetic_dataset.csv"
     if not os.path.exists(csv):
         print("Dataset not found at", csv)
+        print("Please run: python src/generate_indian_data.py")
     else:
         df = preprocess_dataset(csv, save_clean=False)
         print("Loaded df shape:", df.shape)

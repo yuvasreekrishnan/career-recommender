@@ -59,7 +59,7 @@ def top_k_accuracy(y_true: np.ndarray, y_pred_proba: np.ndarray,
     return correct / len(y_true)
 
 def evaluate_model(artifacts_dir: str = 'artifacts',
-                  data_path: str = 'data/career_dataset.csv',
+                  data_path: str = 'data/indian_synthetic_dataset.csv',
                   test_size: float = 0.2):
     """Comprehensive model evaluation."""
     print("=" * 60)

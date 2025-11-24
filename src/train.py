@@ -152,7 +152,7 @@ class HybridCareerRecommender:
         
         return top_skills
 
-def train_model(data_path: str = 'data/career_dataset.csv',
+def train_model(data_path: str = 'data/indian_synthetic_dataset.csv',
                artifacts_dir: str = 'artifacts',
                test_size: float = 0.2):
     """Main training function."""
@@ -226,33 +226,33 @@ def train_model(data_path: str = 'data/career_dataset.csv',
     # Save model
     with open(os.path.join(artifacts_dir, 'model.pkl'), 'wb') as f:
         pickle.dump(model, f)
-    print(f"✓ Model saved to {artifacts_dir}/model.pkl")
+    print(f"[OK] Model saved to {artifacts_dir}/model.pkl")
     
     # Save TF-IDF vectorizer
     with open(os.path.join(artifacts_dir, 'tfidf_vectorizer.pkl'), 'wb') as f:
         pickle.dump(tfidf_vectorizer, f)
-    print(f"✓ TF-IDF vectorizer saved to {artifacts_dir}/tfidf_vectorizer.pkl")
+    print(f"[OK] TF-IDF vectorizer saved to {artifacts_dir}/tfidf_vectorizer.pkl")
     
     # Save scaler
     with open(os.path.join(artifacts_dir, 'scaler.pkl'), 'wb') as f:
         pickle.dump(scaler, f)
-    print(f"✓ Scaler saved to {artifacts_dir}/scaler.pkl")
+    print(f"[OK] Scaler saved to {artifacts_dir}/scaler.pkl")
     
     # Save label encoder
     with open(os.path.join(artifacts_dir, 'label_encoder.pkl'), 'wb') as f:
         pickle.dump(label_encoder, f)
-    print(f"✓ Label encoder saved to {artifacts_dir}/label_encoder.pkl")
+    print(f"[OK] Label encoder saved to {artifacts_dir}/label_encoder.pkl")
     
     # Save role profiles (as dict for backward compatibility in app)
     role_profiles_dict = {role: role_profiles_matrix[i] for i, role in enumerate(roles_list)}
     with open(os.path.join(artifacts_dir, 'role_profiles.pkl'), 'wb') as f:
         pickle.dump(role_profiles_dict, f)
-    print(f"✓ Role profiles saved to {artifacts_dir}/role_profiles.pkl")
+    print(f"[OK] Role profiles saved to {artifacts_dir}/role_profiles.pkl")
     
     # Also save roles list
     with open(os.path.join(artifacts_dir, 'roles_list.pkl'), 'wb') as f:
         pickle.dump(roles_list, f)
-    print(f"✓ Roles list saved to {artifacts_dir}/roles_list.pkl")
+    print(f"[OK] Roles list saved to {artifacts_dir}/roles_list.pkl")
     
     print("\n" + "=" * 60)
     print("Training complete! All artifacts saved.")

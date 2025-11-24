@@ -4,7 +4,8 @@ A comprehensive end-to-end AI-powered career recommendation system that provides
 
 ## 🎯 Features
 
-- **Synthetic Data Generation**: Generates 100,000 realistic career profiles with skill-role relationships
+- **Indian Job Market Dataset**: Generates 100,000 realistic career profiles tailored for Indian market
+- **Resume PDF Upload**: Upload your resume (PDF) to automatically extract skills and get recommendations
 - **Hybrid Recommendation Model**: Combines Logistic Regression classifier with content-based filtering
 - **Comprehensive Evaluation**: Top-k accuracy, MAP@k, confusion matrices, and class imbalance analysis
 - **Interactive Web App**: Streamlit-based interface for getting personalized recommendations
@@ -16,7 +17,9 @@ A comprehensive end-to-end AI-powered career recommendation system that provides
 careerrecommendationsystem/
 ├── data/                   # Dataset storage
 ├── src/                    # Source code
-│   ├── generate_data.py    # Synthetic data generator
+│   ├── generate_indian_data.py  # Indian market data generator
+│   ├── resume_parser.py     # PDF resume parser
+│   ├── preprocess_resume.py # Resume feature extraction
 │   ├── preprocess.py       # Data preprocessing and embeddings
 │   ├── train.py            # Model training
 │   ├── evaluate.py        # Model evaluation
@@ -47,15 +50,19 @@ pip install -r requirements.txt
 
 ### Running the Pipeline
 
-#### Step 1: Generate Dataset
+#### Step 1: Generate Indian Dataset
 
-Generate the synthetic career dataset (100,000 rows):
+Generate the Indian job market dataset (100,000 rows):
 
 ```bash
-python src/generate_data.py
+python src/generate_indian_data.py
 ```
 
-This will create `data/career_dataset.csv` with 100,000 synthetic career profiles.
+This will create:
+- `data/indian_synthetic_dataset.csv` with 100,000 synthetic career profiles
+- `data/indian_sample.csv` with 200 sample rows
+
+**Note**: The dataset includes 15% noisy rows with typos, missing commas, and spelling errors to test robustness.
 
 #### Step 2: Preprocess Data
 

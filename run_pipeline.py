@@ -11,9 +11,9 @@ def run_pipeline():
     print("Career Recommendation System - Full Pipeline")
     print("=" * 60)
     
-    # Step 1: Generate data
-    print("\n[1/5] Generating synthetic dataset...")
-    os.system("python src/generate_data.py")
+    # Step 1: Generate Indian dataset
+    print("\n[1/5] Generating Indian synthetic dataset...")
+    os.system("python src/generate_indian_data.py")
     
     # Step 2: Preprocess
     print("\n[2/5] Preprocessing dataset...")
